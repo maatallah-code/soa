@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours : Services Web REST vs SOAP</title>
+    <style>
+        /* Styles CSS */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .container {
+            width: 85%;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+            border-left: 5px solid #007bff;
+            padding-left: 10px;
+        }
+        .accordion-header {
+            background-color: #e9ecef;
+            color: #333;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .accordion-header:hover {
+            background-color: #dee2e6;
+        }
+        .accordion-content {
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #f8f9fa;
+        }
+        .accordion-header::after {
+            content: '▼';
+            float: right;
+            transition: transform 0.3s;
+        }
+        .accordion-header.active::after {
+            content: '▲';
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .code-container {
+            background-color: #282c34;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .code-container pre {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Services Web : REST API vs SOAP</h1>
+        <p>Un guide complet sur les architectures d'intégration modernes</p>
+    </header>
+
+    <div class="container">
+
+        <h2>💡 Introduction aux Services Web</h2>
+        <p>Les Services Web sont des systèmes logiciels qui permettent l'**interaction machine-à-machine** sur un réseau. Ils sont la base de l'interopérabilité entre applications, même si elles sont construites avec des technologies différentes. Les deux architectures dominantes sont **SOAP** et **REST**.</p>
+
+        <hr>
+
+        <h2>1. SOAP (Simple Object Access Protocol)</h2>
+        <p>SOAP est un **protocole de messagerie** basé sur **XML** pour l'échange d'informations structurées. Il est connu pour sa rigueur et sa robustesse.</p>
+
+        <h3>Caractéristiques Clés</h3>
+        <ul>
+            <li>**Protocole Strict :** Définit précisément la structure d'un message (Enveloppe, En-tête, Corps).</li>
+            <li>**Format de Message :** Exclusivement **XML** (Extensible Markup Language).</li>
+            <li>**Indépendant du Transport :** Peut utiliser HTTP, SMTP, TCP, etc.</li>
+            <li>**Description :** Nécessite un fichier **WSDL** (Web Services Description Language) pour que le client comprenne l'interface.</li>
+            <li>**Sécurité :** Supporte nativement **WS-Security** pour une sécurité de niveau entreprise.</li>
+        </ul>
+        <p>▶️ **Utilisation :** Systèmes d'entreprise, bancaires, de santé, nécessitant des transactions et une fiabilité maximales.</p>
+        
+        
+        <hr>
+
+        <h2>2. REST (Representational State Transfer)</h2>
+        <p>REST est une **architecture** qui utilise les méthodes et les conventions du protocole **HTTP** pour créer des services web simples, performants et évolutifs (dits **RESTful**).</p>
+
+        <h3>Principes Architecturaux Clés</h3>
+        <ul>
+            <li>**Apatridie (Stateless) :** Le serveur n'a aucune connaissance de la session client entre les requêtes.</li>
+            <li>**Client-Serveur :** Séparation des préoccupations.</li>
+            <li>**Mise en Cache (Cacheable) :** Les réponses peuvent être mises en cache pour améliorer les performances.</li>
+            <li>**Interface Uniforme :** Utilisation des URI pour identifier les ressources et des méthodes HTTP.</li>
+        </ul>
+        
+        <h3>Utilisation des Méthodes HTTP</h3>
+        <table>
+            <thead>
+                <tr><th>Méthode HTTP</th><th>Opération RESTful</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>**GET**</td><td>READ (Lire)</td><td>Récupère la représentation d'une ressource.</td></tr>
+                <tr><td>**POST**</td><td>CREATE (Créer)</td><td>Crée une nouvelle ressource.</td></tr>
+                <tr><td>**PUT**</td><td>UPDATE/REPLACE</td><td>Remplace entièrement une ressource existante.</td></tr>
+                <tr><td>**DELETE**</td><td>DELETE (Supprimer)</td><td>Supprime une ressource spécifiée.</td></tr>
+            </tbody>
+        </table>
+        <p>▶️ **Utilisation :** Applications mobiles et web, APIs publiques (Google, Twitter), nécessitant performance et simplicité.</p>
+
+        <hr>
+
+        <h2>3. Comparaison : SOAP vs. REST</h2>
+
+        <div class="accordion">
+            <div class="accordion-header">Cliquez pour voir le tableau comparatif détaillé</div>
+            <div class="accordion-content">
+                <table>
+                    <thead>
+                        <tr><th>Caractéristique</th><th>SOAP</th><th>REST</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>**Style/Nature**</td><td>Protocole (Strict)</td><td>Architecture (Flexible)</td></tr>
+                        <tr><td>**Transport**</td><td>Indépendant (HTTP, SMTP, JMS, etc.)</td><td>Exclusif à **HTTP/HTTPS**</td></tr>
+                        <tr><td>**Format de Données**</td><td>Strictement **XML**</td><td>Principalement **JSON**, mais aussi XML, texte.</td></tr>
+                        <tr><td>**Complexité**</td><td>Élevée (Nécessite WSDL, messages lourds)</td><td>Faible (Facile à comprendre et à implémenter)</td></tr>
+                        <tr><td>**Performance**</td><td>Plus lent (Messages XML volumineux)</td><td>Plus rapide (Messages JSON légers, mise en cache facile)</td></tr>
+                        <tr><td>**Sécurité**</td><td>**WS-Security** intégré (plus complet)</td><td>Repose sur les standards HTTP (TLS/SSL), Oauth 2.0</td></tr>
+                        <tr><td>**État**</td><td>Peut être avec état</td><td>Strictement **sans état (Stateless)**</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <hr>
+
+        <h2>4. Exemple de Code REST API (Python/Flask)</h2>
+        <p>Exemple montrant l'utilisation des méthodes HTTP pour gérer une ressource `/api/books`.</p>
+
+        <div class="accordion">
+            <div class="accordion-header">Afficher l'exemple de code REST (requêtes et réponses)</div>
+            <div class="accordion-content">
+                <h3>Requête : Récupérer tous les livres (GET)</h3>
+                <div class="code-container">
+                    <pre><code>
+# Requête GET
+GET /api/books
+
+# Réponse (JSON)
+[
+  {"id": 1, "title": "Le Petit Prince", "author": "Antoine de Saint-Exupéry"},
+  {"id": 2, "title": "1984", "author": "George Orwell"}
+]
+# Statut HTTP : 200 OK
+                    </code></pre>
+                </div>
+
+                <h3>Requête : Créer un nouveau livre (POST)</h3>
+                <div class="code-container">
+                    <pre><code>
+# Requête POST
+POST /api/books
+Content-Type: application/json
+
+{
+    "title": "Fondation", 
+    "author": "Isaac Asimov"
+}
+
+# Réponse (JSON)
+{ "id": 3, "title": "Fondation", "author": "Isaac Asimov" }
+# Statut HTTP : 201 Created
+                    </code></pre>
+                </div>
+
+                <h3>Requête : Supprimer un livre (DELETE)</h3>
+                <div class="code-container">
+                    <pre><code>
+# Requête DELETE
+DELETE /api/books/1
+
+# Réponse
+# Statut HTTP : 204 No Content (Corps souvent vide)
+                    </code></pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Script JavaScript pour l'accordéon
+        document.addEventListener('DOMContentLoaded', () => {
+            const headers = document.querySelectorAll('.accordion-header');
+
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    
+                    // Si l'élément est déjà ouvert, le fermer
+                    if (header.classList.contains('active')) {
+                        header.classList.remove('active');
+                        content.style.maxHeight = 0;
+                    } else {
+                        // Fermer tous les autres accordéons
+                        document.querySelectorAll('.accordion-header.active').forEach(openHeader => {
+                            openHeader.classList.remove('active');
+                            openHeader.nextElementSibling.style.maxHeight = 0;
+                        });
+                        
+                        // Ouvrir l'accordéon actuel
+                        header.classList.add('active');
+                        // Définit la hauteur maximale pour animer (ajuster si le contenu est très long)
+                        content.style.maxHeight = content.scrollHeight + "px"; 
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
